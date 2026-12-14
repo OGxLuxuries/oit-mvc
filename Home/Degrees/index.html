@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Degrees</title>
+    <link rel="stylesheet" href="/oit-mvc/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/oit-mvc/lib/jquery-ui/jquery-ui.min.css" />
+    <link href="https://cdn.datatables.net/v/ju/dt-2.1.8/datatables.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/oit-mvc/css/site.css?v=h4H62goJxMOEU6zRIvprRf3KxuxjXCKRXtFkqqbyWHg" />
+    <link rel="stylesheet" href="/oit-mvc/OIT.styles.css?v=AP3pbKMHj7YnN0doA4IfTAXRARQJgCkMAAO5ui-DfCI" />
+</head>
+<body data-action="Degrees">
+
+    <header b-jsh280rg5m>
+        <nav b-jsh280rg5m class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div b-jsh280rg5m class="container-fluid">
+                <a class="navbar-brand" href="/oit-mvc"><img src="/oit-mvc/images/OIT.jpg" id="logo" alt="OIT home" /></a>
+                <button b-jsh280rg5m class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="site-navigation"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span b-jsh280rg5m class="navbar-toggler-icon"></span>
+                </button>
+                <div b-jsh280rg5m id="site-navigation" class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul b-jsh280rg5m class="navbar-nav flex-grow-1">
+                        <li b-jsh280rg5m class="nav-item">
+                            <a class="nav-link text-dark" id="nav-people" href="/oit-mvc/Home/People">People</a>
+                        </li>
+                        <li b-jsh280rg5m class="nav-item">
+                            <a class="nav-link text-dark" id="nav-degrees" href="/oit-mvc/Home/Degrees">Degrees</a>
+                        </li>
+                        <li b-jsh280rg5m class="nav-item">
+                            <a class="nav-link text-dark" id="nav-minors" href="/oit-mvc/Home/Minors">Minors</a>
+                        </li>
+                        <li b-jsh280rg5m class="nav-item">
+                            <a class="nav-link text-dark" id="nav-employment" href="/oit-mvc/Home/Employment">Employment</a>
+                        </li>
+                        <li b-jsh280rg5m class="nav-item">
+                            <a class="nav-link text-dark" id="nav-courses" href="/oit-mvc/Home/Courses">Courses</a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div b-jsh280rg5m class="container">
+        <main b-jsh280rg5m role="main" class="pb-3">
+            
+<h1>All Degrees</h1>
+
+<!-- Pass serialized data into a global JS variable -->
+<script>
+    window.degreesData = {
+        undergraduates: [{"degreeName":"wmc","title":"Web \u0026 Mobile Computing, B.S.","description":"Design and build applications across multiple web and mobile platforms. Learn best practices in coding and user interface design.","concentrations":["Web Application Development","Mobile Application Development","Wearable and Ubiquitous Computing","Geographic Information Systems"]},{"degreeName":"hcc","title":"Human Centered Computing, B.S.","description":"Design, prototype, and evaluate the user experience with technology. Learn a blend of principles from computing, design, and psychology.","concentrations":["Accessibility","Design","Front End Development","Psychology","Instructional Technology","Natural Language Processing"]},{"degreeName":"cit","title":"Computing \u0026 Information Technologies, B.S.","description":"Manage complex systems, both real and virtual. Deploy technology where it\u2019s needed most.","concentrations":["Database","Enterprise Administration","Networking and Communications","Web Administration","Web Development"]}],
+        graduates: [{"degreeName":"ist","title":"Information Sciences \u0026 Technologies, M.S.","description":"Explore how information is understood and applied in the modern computing industry. Merge theory and practice in a career-focused program.","concentrations":["Information Management and Database Technology","Web Systems and Integration Technologies","Discovery Informatics"],"availableCertificates":[]},{"degreeName":"hci","title":"Human Computer Interaction, M.S.","description":"Study the design, evaluation, and implementation of interactive computing systems for human use. Explore themes in user experience, information architecture, and usability.","concentrations":["Web Development","Geographic Information Science \u0026 Technology","Biomedical Informatics","e-Learning Technologies","Smart Device Application Design \u0026 Development","Ergonomics and Safety"],"availableCertificates":[]},{"degreeName":"nsa","title":"Networking \u0026 Systems Administration, M.S.","description":"  Manage emerging technology on a global scale.","concentrations":["Research","Professional","Management"],"availableCertificates":[]},{"degreeName":"graduate advanced certificates","title":"","description":"","concentrations":[],"availableCertificates":["Web Development Advanced certificate","Networking,Planning and Design Advanced Cerificate"]}]
+        };
+</script>
+
+<div x-data="degrees()">
+    <!-- Search Filter -->
+    <div class="mb-4">
+        <input type="text" x-model="query" aria-label="Search degrees" placeholder="Search degrees..." class="form-control search-input" />
+    </div>
+
+    <!-- Undergraduate Degrees Section -->
+    <div class="mb-4">
+        <button @click="openUndergrad = !openUndergrad" class="btn btn-primary toggle-button">
+            Show/Hide Undergraduate Degrees
+        </button>
+
+        <div x-show="openUndergrad" x-transition class="mt-3 undergrad-section">
+            <h2>Undergraduate Degrees</h2>
+            <template x-for="undergrad in undergraduates" :key="undergrad.degreeName">
+                <div class="degree-card" x-show="(undergrad.title && undergrad.title.toLowerCase().includes(query.toLowerCase())) ||
+                    (undergrad.description && undergrad.description.toLowerCase().includes(query.toLowerCase()))">
+                    <span x-text="undergrad.degreeName" class="degree-name"></span>
+                    <h3 x-text="undergrad.title" class="degree-title"></h3>
+                    <p x-text="undergrad.description" class="degree-description"></p>
+                    <ul>
+                        <template x-for="cc in undergrad.concentrations" :key="cc">
+                            <li x-text="cc" class="concentration"></li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Graduate Degrees Section -->
+    <div class="mb-4">
+        <button @click="openGrad = !openGrad" class="btn btn-secondary toggle-button">
+            Show/Hide Graduate Degrees
+        </button>
+
+        <div x-show="openGrad" x-transition class="mt-3 grad-section">
+            <h2>Graduate Degrees</h2>
+            <template x-for="grad in graduates" :key="grad.degreeName">
+                <div class="degree-card" x-show="(grad.title && grad.title.toLowerCase().includes(query.toLowerCase())) ||
+                    (grad.description && grad.description.toLowerCase().includes(query.toLowerCase()))">
+                    <span x-text="grad.degreeName" x-show="grad.degreeName !== 'graduate advanced certificates'" class="degree-name"></span>
+                    <h3 x-text="grad.title" class="degree-title"></h3>
+                    <p x-text="grad.description" class="degree-description"></p>
+                    <ul x-show="grad.concentrations">
+                        <template x-for="cc in grad.concentrations" :key="cc">
+                            <li x-text="cc" class="concentration"></li>
+                        </template>
+                    </ul>
+                    <div x-show="grad.degreeName === 'graduate advanced certificates'" class="certificate-section">
+                        <h3>Graduate Advanced Certificates</h3>
+                        <template x-for="cert in grad.availableCertificates" :key="cert">
+                            <p x-text="cert" class="certificate"></p>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+
+    <script src="/oit-mvc/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/oit-mvc/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script src="/oit-mvc/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/v/ju/dt-2.1.8/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.4.1/semantic.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.7/dist/cdn.min.js"></script>
+
+    <script src="/oit-mvc/js/site.js?v=vdsITUv4jMPChzH8dfUFglNQbkC4LeH6zg-1-y5G4UE"></script>
+    
+
+</body>
+
+</html>
