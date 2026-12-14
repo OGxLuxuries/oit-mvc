@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+**/PublishProfiles/
+**/ServiceDependencies/
+_site/
+.publish/

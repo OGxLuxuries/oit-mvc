@@ -1,0 +1,29 @@
+@model MinorsPageModel
+@{
+    ViewData["Title"] = "Minors";
+}
+
+<div class="minors-container">
+    <h1>Minors</h1>
+    @foreach (var minor in Model.Minors.UgMinors)
+    {
+        <h2>@minor.title</h2>
+        <p>@minor.description</p>
+        <ul class="flex-row">
+            @foreach (var courseId in minor.courses)
+            {
+                var course = Model.Catalog[courseId].FirstOrDefault();
+                <li>
+                    <button type="button" class="open-modal" data-course-title="@(course?.title ?? courseId)"
+                            data-course-description="@course?.description">@courseId</button>
+                </li>
+            }
+        </ul>
+        <p>@minor.note</p>
+    }
+
+    <div id="course-dialog" class="dialog" title="Course Details" hidden>
+        <h2 id="course-dialog-title"></h2>
+        <p id="course-dialog-description"></p>
+    </div>
+</div>

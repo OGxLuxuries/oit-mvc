@@ -1,0 +1,75 @@
+@model OIT.Models.DegreesModel
+@{
+    ViewData["Title"] = "Degrees";
+}
+
+<h1>All Degrees</h1>
+
+<!-- Pass serialized data into a global JS variable -->
+<script>
+    window.degreesData = {
+        undergraduates: @Html.Raw(Json.Serialize(Model.undergraduate)),
+        graduates: @Html.Raw(Json.Serialize(Model.graduate))
+        };
+</script>
+
+<div x-data="degrees()">
+    <!-- Search Filter -->
+    <div class="mb-4">
+        <input type="text" x-model="query" aria-label="Search degrees" placeholder="Search degrees..." class="form-control search-input" />
+    </div>
+
+    <!-- Undergraduate Degrees Section -->
+    <div class="mb-4">
+        <button @@click="openUndergrad = !openUndergrad" class="btn btn-primary toggle-button">
+            Show/Hide Undergraduate Degrees
+        </button>
+
+        <div x-show="openUndergrad" x-transition class="mt-3 undergrad-section">
+            <h2>Undergraduate Degrees</h2>
+            <template x-for="undergrad in undergraduates" :key="undergrad.degreeName">
+                <div class="degree-card" x-show="(undergrad.title && undergrad.title.toLowerCase().includes(query.toLowerCase())) ||
+                    (undergrad.description && undergrad.description.toLowerCase().includes(query.toLowerCase()))">
+                    <span x-text="undergrad.degreeName" class="degree-name"></span>
+                    <h3 x-text="undergrad.title" class="degree-title"></h3>
+                    <p x-text="undergrad.description" class="degree-description"></p>
+                    <ul>
+                        <template x-for="cc in undergrad.concentrations" :key="cc">
+                            <li x-text="cc" class="concentration"></li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Graduate Degrees Section -->
+    <div class="mb-4">
+        <button @@click="openGrad = !openGrad" class="btn btn-secondary toggle-button">
+            Show/Hide Graduate Degrees
+        </button>
+
+        <div x-show="openGrad" x-transition class="mt-3 grad-section">
+            <h2>Graduate Degrees</h2>
+            <template x-for="grad in graduates" :key="grad.degreeName">
+                <div class="degree-card" x-show="(grad.title && grad.title.toLowerCase().includes(query.toLowerCase())) ||
+                    (grad.description && grad.description.toLowerCase().includes(query.toLowerCase()))">
+                    <span x-text="grad.degreeName" x-show="grad.degreeName !== 'graduate advanced certificates'" class="degree-name"></span>
+                    <h3 x-text="grad.title" class="degree-title"></h3>
+                    <p x-text="grad.description" class="degree-description"></p>
+                    <ul x-show="grad.concentrations">
+                        <template x-for="cc in grad.concentrations" :key="cc">
+                            <li x-text="cc" class="concentration"></li>
+                        </template>
+                    </ul>
+                    <div x-show="grad.degreeName === 'graduate advanced certificates'" class="certificate-section">
+                        <h3>Graduate Advanced Certificates</h3>
+                        <template x-for="cert in grad.availableCertificates" :key="cert">
+                            <p x-text="cert" class="certificate"></p>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</div>

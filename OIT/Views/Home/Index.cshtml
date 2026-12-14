@@ -1,0 +1,13 @@
+﻿@model OIT.Models.AboutModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Welcome to the Oliver Institute of Technology!</h1>
+<h2 class="homeh2" id="page-title">@Model.title</h2>
+
+<section id="about-section">
+    <p id="about-description" class="content-text">@Model.description</p>
+    <p id="about-quote" class="quote-text">“@Model.quote”</p>
+    <p id="quote-author" class="author-text">— @Model.quoteAuthor</p>
+</section>

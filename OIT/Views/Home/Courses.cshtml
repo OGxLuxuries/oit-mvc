@@ -1,0 +1,27 @@
+@model IEnumerable<OIT.Models.CourseModel>
+
+@{
+    ViewData["Title"] = "All Courses";
+}
+
+<h1>All Courses</h1>
+
+<div class="ui inverted segment">
+    <div class="ui inverted accordion">
+        @foreach (var course in Model)
+        {
+            <div class="title">
+                <i class="dropdown icon"></i>
+                @course.title
+            </div>
+            <div class="content">
+                <p class="transition hidden">
+                    <strong>Course ID:</strong> @course.courseID
+                </p>
+                <p class="transition hidden">
+                    @course.description
+                </p>
+            </div>
+        }
+    </div>
+</div>
