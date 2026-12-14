@@ -22,7 +22,13 @@ $(function () {
         });
     }
 
-    $('.dialog').removeAttr('hidden').dialog({ autoOpen: false });
+    $('.dialog').removeAttr('hidden').dialog({
+        autoOpen: false,
+        modal: true,
+        create() {
+            $(this).dialog('widget').find('.ui-dialog-titlebar-close').attr('aria-label', 'Close');
+        },
+    });
     $('button[data-role="open-dialog"]').on('click', function () {
         const dialog = document.getElementById(this.dataset.target);
         if (dialog) $(dialog).dialog('open');
